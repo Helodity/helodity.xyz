@@ -9,7 +9,13 @@
 		<?php
 			$files = glob($LOCAL_ROOT . "/blog/pages/*.html");
 			usort($files, function($a, $b) {
-				return filemtime($b) - filemtime($a);
+				$docA = new DomDocument;
+				$docA->loadHTML(file_get_contents($a));
+				$dateElemA = $docA->getElementById('date')->nodeValue;
+				$docB = new DomDocument;
+				$docB->loadHTML(file_get_contents($b));
+				$dateElemB = $docB->getElementById('date')->nodeValue;
+				return strtotime($dateElemB) - strtotime($dateElemA);
 			});
 			foreach($files as $txt) {
 				$doc = new DomDocument;
