@@ -2,14 +2,11 @@
 <h2 id="title">How I Cleaned 5,000 Wiki Pages in a Week.</h2>
 <div id="summary">
     <p>
-        Hello, it's been a bit! I've been up to a lot, but most of it isn't really sharable here. Here I'll cover one of the few that are. Around the middle of November, I got promoted to and administrator on the
-        Pikmin Fanon wiki. It's not a glamorous position (it gives off "Reddit Mod" vibes. C'mon, I know you thought that.), but the site means a lot to me and I'm excited to give back!
+        Hello, it's been a bit! I've been up to a lot, but most of it isn't really shareable here. Here I'll cover one of the few that are. Around the middle of November, I got promoted to an administrator on the Pikmin Fanon wiki. It's not a glamorous position (it gives off "Reddit Mod" vibes. C'mon, I know you thought that), but the site means a lot to me and I'm excited to give back!
     </p>
 </div>
 <p>
-    So, why was I cleaning this wiki so much at all? To make a long story short, the previous staff were removed after spreading hateful content within the site, and the wiki was frozen until we could come to an
-    agreement with our hosting provider with how to continue, as they (very reasonably) wanted to prevent anything from happening again. This agreement involved the removal of all of the problematic staff's content
-    from the wiki, barring things like grammar corrections. I was brought on the team after drafting said agreement (I am incredibly proud of this, but it is beyond the scope of this post), establishing interest in the project, and exhibiting the technical knowhow required to manage the site.
+    So, why was I cleaning this wiki so much at all? To make a long story short, the previous staff was removed after spreading hateful content within the site, and the wiki was frozen until we could come to an agreement with our hosting provider with how to continue, as they (very reasonably) wanted to prevent anything from happening again. This agreement involved the removal of all of the problematic staff's content from the wiki, barring things like grammar corrections. I was brought on the team after drafting said agreement (I am incredibly proud of this, but it is beyond the scope of this post), establishing interest in the project, and exhibiting the technical know-how required to manage the site.
 </p>
 <br>
 <h3>The Start of Project Deep Clean</h3>
@@ -22,16 +19,16 @@
 <br>
 <h3>Wait, how do we tag these pages?</h3>
 <p>
-    Good question. Thankfully, our wiki, like every other wiki under the sun, uses MediaWiki. This means I am able to use libraries for others wikis on ours! After a bit of digging, I found PyWikiBot, which had decent documentation and some sample scripts (these were painfully over complicated in my opinion, especially when trying to learn how the library works). I'm actually not sure if there are other libraries in different languages, but this one was more than sufficient, and I was familar <i>enough</i> with Python to get a script working shortly after I got the working environment setup.
+    Good question. Thankfully, our wiki, like every other wiki under the sun, uses MediaWiki. This means I am able to use libraries for other wikis on ours! After a bit of digging, I found PyWikiBot, which had decent documentation and some sample scripts (these were painfully overcomplicated in my opinion, especially when trying to learn how the library works). I'm actually not sure if there are other libraries in different languages, but this one was more than sufficient, and I was familiar enough with Python to get a script working shortly after I got the working environment set up.
 </p>
 <p>
-    Side tangent, the hardest part of this project was setting up that working environment. PyWikiBot works by essentially replacing the python executable. So, instead of calling <code>python3 script.py</code>, you would call something like <code>pwb script.py</code>. This did not play nicely with virtual environments (which I am already shaky with), and it proceeded to not function at all when trying to run through Visual Studio Code. I ended up needing to repeat the installation process in a new directory, and even then I'm not sure what I did differently between each attempt. I'm not sure why it couldn't be imported like a normal library, this setup was an absolute pain.
+    Side tangent: the hardest part of this project was setting up that working environment. PyWikiBot works by essentially replacing the Python executable. So, instead of calling <code>python3 script.py</code>, you would call something like <code>pwb script.py</code>. This did not play nicely with virtual environments (which I am already shaky with), and it proceeded to not function at all when trying to run through Visual Studio Code. I ended up needing to repeat the installation process in a new directory, and even then I'm not sure what I did differently between each attempt. I'm not sure why it couldn't be imported like a normal library; this setup was an absolute pain.
 </p>
 <p>
-    On the bright side though, it was setup, and I could start writing scripts. The first script went through and marked every page that contained a link to the users that needed to be cleaned up. I then needed to run similar scripts to unmark various pages that another admin's script labelled as false positives. These were generally category pages, that had no actual content from problematic users, but were created by them during their own cleanup efforts.
+    On the bright side, though, it was set up, and I could start writing scripts. The first script went through and marked every page that contained a link to the users that needed to be cleaned up. I then needed to run similar scripts to unmark various pages that another admin's script labelled as false positives. These were generally category pages that had no actual content from problematic users, but were created by them during their own cleanup efforts.
 </p>
 <p>
-    The scripts were overall very straightforward, you grabbed the page, checked for a specific string of text, and either added a category by appending <code>[[Category:CategoryName]]</code> at the end of the text, or replacing the matched text with a blank string. If you had a page, there was also a way to access each page that references it, meaning I could simply iterate over those for each problematic link, and easily mark it.
+    The scripts were overall very straightforward: you grabbed the page, checked for a specific string of text, and either added a category by appending <code>[[Category:CategoryName]]</code> at the end of the text, or replaced the matched text with a blank string. If you had a page, there was also a way to access each page that references it, meaning I could simply iterate over those for each problematic link, and easily mark it.
 </p>
 <br>
 <h3>The Actual Cleaning</h3>
@@ -39,7 +36,7 @@
     Scripting could only carry us so far. It saved about 80% of the work, and took maybe 5% of the time. Unfortunately, as the phrase goes, the last 20% takes 80% of the time, and boy did that apply here.
 </p>
 <p>
-    Simply put, we now had to go through each page, find the reference that was tagged by the bot, and delete everything around it manually. This was simply not automatable. For example, sometimes talk posts that were replying to a problematic user needed to go as well, other times the entire page needed to be removed. Each one required analysis and god did it take FOREVER. Regardless, we pushed through (and overworked ourselves to hell and back), and the list of pages to check dropped from 1,000, to 500, and finally to 0.
+    Simply put, we now had to go through each page, find the reference that was tagged by the bot, and delete everything around it manually. This was simply not automatable. For example, sometimes talk posts that were replying to a problematic user needed to go as well; other times the entire page needed to be removed. Each one required analysis, and God, did it take FOREVER. Regardless, we pushed through (and overworked ourselves to hell and back), and the list of pages to check dropped from 1,000 to 500, and finally to 0.
 </p>
 <video height="240" controls>
     <source src="img/pywiki/work.mp4" type="video/mp4">
@@ -48,7 +45,7 @@
 <br>
 <h3>Progress and Future</h3>
 <p>
-    After Project Deep Clean was finished, we had deleted 2,077 pages, 912 images, and made a total of 10,484 edits. I do not think we would have finished this project in a reasonable timeframe without the help of my scripting, especially with sifting through every user page looking for references. Even with scripting, I put way too many hours into this too quickly, and quickly burnt myself out.
+    After Project Deep Clean was finished, we had deleted 2,077 pages and 912 images, and made a total of 10,484 edits. I do not think we would have finished this project in a reasonable timeframe without the help of my scripting, especially with sifting through every user page looking for references. Even with scripting, I put way too many hours into this too quickly, and quickly burnt myself out.
 <p>
 <p>
     Beyond Project Deep Clean, I have started working on various other improvements to the wiki, including a new style, dark mode, and numerous template improvements. After the (for lack of a better term) hell that was cleaning the site up, these projects are taking their sweet time, and I am whittling away at them for a few hours each week.
