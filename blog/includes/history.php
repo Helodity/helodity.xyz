@@ -3,6 +3,9 @@
 		<h3 style="text-align:center">History</h3>
 		<?php
 			$files = glob($LOCAL_ROOT . "/blog/pages/*.html");
+			usort($files, function($a, $b) {
+				return filemtime($b) - filemtime($a);
+			});
 			foreach($files as $txt) {
 				$doc = new DomDocument;
 				libxml_use_internal_errors(true);
